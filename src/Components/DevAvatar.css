@@ -1,0 +1,21 @@
+* {
+    box-sizing: border-box;
+}
+
+.avatar-list {
+    display: flex;
+    gap: 25px;
+}
+
+.avatar-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 216, 255);
+    border: 1px solid rgba(228, 228, 228, 0.26);
+    border-radius: 10px;
+}
+
+/*https://github.com/Francesca781/App.git*/
