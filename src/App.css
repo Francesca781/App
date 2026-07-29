@@ -1,8 +1,9 @@
-*{
+* {
   box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
   font-family: Arial, Helvetica, sans-serif;
@@ -10,9 +11,9 @@ html, body {
 
 body {
   /* Colore di base scuro di fallback */
-  background-color: #0b0d17; 
+  background-color: #0b0d17;
   /* Gradiente che ricrea i riflessi negli angoli */
-  background-image: 
+  background-image:
     radial-gradient(circle at 0% 0%, rgba(0, 216, 255, 0.15) 0%, transparent 40%),
     radial-gradient(circle at 100% 0%, rgba(255, 59, 107, 0.15) 0%, transparent 40%);
   background-repeat: no-repeat;
@@ -56,6 +57,9 @@ body {
   font-weight: bold;
   background-color: transparent;
   border: 1px solid rgba(228, 228, 228, 0.26);
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.2s ease, box-shadow 0.25s ease;
 }
 
 .A:hover,
@@ -63,6 +67,8 @@ body {
   border: 1px solid rgb(0, 225, 255);
   color: rgb(0, 225, 255);
   background-color: rgba(0, 225, 255, 0.082);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
 }
 
 .B:hover,
@@ -70,10 +76,16 @@ body {
   border: 1px solid rgb(247, 67, 97);
   color: rgb(247, 67, 97);
   background-color: rgba(247, 67, 97, 0.082);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
 }
 
-.overview {
-  background-color: transparent;
+.overview,
+.summary {
+  background-color: #0b0d17;
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(0, 216, 255, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 100% 0%, rgba(255, 59, 107, 0.15) 0%, transparent 40%);
   padding: 20px;
   border: 1px solid rgba(228, 228, 228, 0.26);
   width: 100%;
@@ -82,4 +94,20 @@ body {
   justify-content: center;
   align-items: center;
   border-radius: 10px;
+}
+
+.summary {
+  margin-bottom: 30px;
+}
+
+.developerRing {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  padding: 20px;
+}
+
+.summary-title {
+  color: #f59e0b;
 }

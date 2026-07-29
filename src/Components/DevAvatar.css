@@ -13,11 +13,70 @@
     gap: 10px;
     justify-content: center;
     align-items: center;
-    background-color: rgba(0, 216, 255);
+    background-color: #1b2038;
     border: 1px solid rgba(228, 228, 228, 0.26);
     border-radius: 10px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.25s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+}
 
-    
+.avatar-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+.img {
+    width: 100%;
+    padding: 10px;
+}
+
+img {
+    border-radius: 10px;
+}
+
+.fn {
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+/* Bordo azzurro quando è selezionato Dev A */
+.avatar-card.selected-a {
+    border-color: rgb(0, 225, 255);
+}
+
+/* Bordo rosa quando è selezionato Dev B */
+.avatar-card.selected-b {
+    border-color: rgb(247, 67, 97);
+}
+
+/* Base per il pallino (badge) in alto a destra */
+.badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 11px;
+    font-weight: bold;
+    z-index: 10;
+}
+
+/* Colore pallino A (Azzurro) */
+.badge-a {
+    background-color: rgb(0, 225, 255);
+    color: #0b0d17;
+}
+
+/* Colore pallino B (Rosa) */
+.badge-b {
+    background-color: rgb(247, 67, 97);
+    color: #ffffff;
 }
 
 /*https://github.com/Francesca781/App.git*/

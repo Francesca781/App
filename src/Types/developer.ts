@@ -1,15 +1,19 @@
+export type SkillType = 'front-end' | 'back-end'
+
 export type Skill = {
-    discipline: 'HTML/CSS' | 'JavaScript' | 'React' | 'Node.js' | 'Algorithms',
-    score: number // specificato in centesimi, es: 55/100
+    label: string,
+    type: SkillType,
+    value: number // specificato in centesimi, es: 55/100
 }
+
+export type Gender = 'm' | 'f' | 'unknown'
 
 export type Developer = {
     id: number,
-    fullname: string,
-    avatarURL: string,
-    gender: 'm' | 'f',
-    birthDate: string, // es: "11/05/1995"
-    frontEndScore: number,
-    backEndScore: number,
+    imageUrl: string
+    firstname: string,
+    lastname: string,
+    birthDate: string, // Formato 'YYYY-MM-DD'
+    gender: Gender,
     skills: Skill[]
 }

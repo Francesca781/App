@@ -3,6 +3,7 @@ import './App.css'
 import type { Developer } from './Types/developer'
 import { developers } from './Data/developers'
 import DevAvatarList from './Components/DevAvatar'
+import CreateCard from './Components/DevCard'
 
 function App() {
   const [activeDev, setActiveDev] = useState<'A' | 'B'>('A')
@@ -13,17 +14,10 @@ function App() {
   const developerSelector = (dev: Developer) => {
     if (activeDev === 'A') {
       setDevA(dev);
-    }
-    else {
+      setActiveDev('B'); // Passa automaticamente alla selezione del Dev B
+    } else {
       setDevB(dev);
     }
-  };
-
-  // funzione per calcolare il punteggio complessivo di ogni developer
-  const overall = (dev: Developer) => {
-    return (
-      ((dev.frontEndScore + dev.backEndScore) / 2)
-    )
   };
 
   return (
@@ -36,18 +30,28 @@ function App() {
 
       {/* BOTTONI SELEZIONE SVILUPPATORI */}
       <div className='btns'>
-          <button onClick={() => setActiveDev('A')} className='btn A'>
-            Seleziona Dev A
-          </button>
+        <button onClick={() => setActiveDev('A')} className={`btn A ${activeDev === 'A' ? 'active' : ''}`}>
+          Seleziona Dev A
+        </button>
 
-          <button onClick={() => setActiveDev('B')} className='btn B'>
-            Seleziona Dev B
-          </button>
+        <button onClick={() => setActiveDev('B')} className={`btn B ${activeDev === 'B' ? 'active' : ''}`}>
+          Seleziona Dev B
+        </button>
       </div>
 
       {/* DEVELOPER OVERVIEW */}
       <div className='overview'>
-        <DevAvatarList onSelectDev={developerSelector} />
+        <DevAvatarList devs = {developers} devA = {devA} devB = {devB} onSelectDev={developerSelector} />
+      </div>
+
+      {/* CARD DEI DEVELOPER SELEZIONATI */}
+      <div className='developerRing'>
+        <CreateCard devA = {devA} devB = {devB}/>
+      </div>
+
+      {/* SUMMARY */}
+      <div className='summary'>
+          <h3 className='summary-title'>Chi dovresti scegliere?</h3>
       </div>
     </>
   )
