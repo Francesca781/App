@@ -4,19 +4,21 @@ import type { Developer } from './Types/developer'
 import { developers } from './Data/developers'
 import DevAvatarList from './Components/DevAvatar'
 import CreateCard from './Components/DevCard'
+import Summary from './Components/Summary'
 
 function App() {
-  const [activeDev, setActiveDev] = useState<'A' | 'B'>('A')
+  const [activeDev, setActiveDev] = useState<'A' | 'B' | ''>('A')
   const [devA, setDevA] = useState<Developer | null>(null)
   const [devB, setDevB] = useState<Developer | null>(null)
 
-  //set dei bottoni su DEVA o DEVB
+  //set dei bottoni su devA o devB, quando finisce su devB, ritorna a 0
   const developerSelector = (dev: Developer) => {
     if (activeDev === 'A') {
       setDevA(dev);
-      setActiveDev('B'); // Passa automaticamente alla selezione del Dev B
+      setActiveDev('B');
     } else {
       setDevB(dev);
+      setActiveDev('')
     }
   };
 
@@ -44,14 +46,15 @@ function App() {
         <DevAvatarList devs = {developers} devA = {devA} devB = {devB} onSelectDev={developerSelector} />
       </div>
 
-      {/* CARD DEI DEVELOPER SELEZIONATI */}
+      {/* CARDS DEI DEVELOPER SELEZIONATI */}
       <div className='developerRing'>
         <CreateCard devA = {devA} devB = {devB}/>
       </div>
 
-      {/* SUMMARY */}
+      {/* SUMMARY DEI PUNTEGGI */}
       <div className='summary'>
           <h3 className='summary-title'>Chi dovresti scegliere?</h3>
+          <Summary devA = {devA} devB = {devB}/>
       </div>
     </>
   )

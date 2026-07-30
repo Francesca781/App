@@ -1,0 +1,67 @@
+* {
+    box-sizing: border-box;
+}
+
+.summary-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 15px;
+    width: 100%;
+}
+
+.winner-tie {
+    color: #f59e0b;
+    font-weight: bold
+}
+
+.summary-card {
+    display: flex;
+    align-items: center;
+    width: calc(50% - 8px);
+    padding: 10px 20px;
+    background-color: #1b2038;
+    border-radius: 10px;
+    min-height: 48px;
+}
+
+.summary-card p {
+    margin: 0;
+    color: rgb(230, 230, 230);
+}
+
+.skill-border {
+    border-left: 4px solid rgb(167, 27, 167);
+}
+
+.dev-a-name {
+    color: rgb(0, 225, 255);
+    font-weight: bold;
+}
+
+.dev-b-name {
+    color: rgb(247, 67, 97);
+    font-weight: bold;
+}
+
+.fe-border,
+.be-border {
+    border-left: 4px solid rgb(48, 197, 34);
+}
+
+.overall-card {
+    width: 100%;
+    margin-top: 15px;
+    justify-content: center;
+    padding: 15px;
+}
+
+.ov-border {
+    border-left: 4px solid #f59e0b;
+}
+
+@media (max-width: 769px) {
+    .summary-card {
+        width: 100%;
+    }
+}

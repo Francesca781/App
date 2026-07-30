@@ -3,71 +3,117 @@
 }
 
 .bars {
-    padding: 8px 15px 15px 15px;
+    padding: 6px 12px 12px 12px;
 }
 
+/* container generale di tutti i div riferiti a ogni skill */
 .skills-list {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
 }
 
+/* singola card per ogni competenza */
 .skill-card {
     background-color: #161c2e;
     border-radius: 7px;
-    padding: 10px 14px;
+    padding: 8px 12px;
 }
 
+/* contiene la label della skill, il tipo (front-end | back-end) e il punteggio */
 .skill-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
 }
 
+/* label della skill e tipo */
 .skill-title {
     display: flex;
     gap: 5px;
+    flex-wrap: wrap;
 }
 
+/* label */
 .skill-name {
-    color: white;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.skill-type {
-    color: #64748b;
-    font-size: 11px;
-    font-weight: bold;
-}
-
-.skill-value {
     color: white;
     font-size: 12px;
     font-weight: bold;
 }
 
+/* tipo: front-end | back-end */
+.skill-type {
+    color: #64748b;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* valutazione in centesimi */
+.skill-value {
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* barra del punteggio */
 .progress-track {
     width: 100%;
-    height: 6px;
+    height: 5px;
     background-color: #0b0e17;
     border-radius: 3px;
     overflow: hidden;
 }
 
+/* riempimento generale della barra */
 .progress-fill {
     height: 100%;
     border-radius: 3px;
     transition: width 0.4s ease-in-out;
 }
 
+/* colore del riempimento se la variabile front-end è di tipo true */
 .front-end {
     background-color: #a855f7;
     box-shadow: 0 0 8px rgba(168, 85, 247, 0.4);
 }
 
+/* colore del riempimento se la variabile front-end è false e quindi il tipo è back-end */
 .back-end {
     background-color: #22c55e;
     box-shadow: 0 0 8px rgba(34, 197, 94, 0.4);
+}
+
+@media (min-width: 769px) {
+    .bars {
+        padding: 8px 15px 15px 15px;
+    }
+
+    .skills-list {
+        gap: 10px;
+    }
+
+    .skill-card {
+        padding: 10px 14px;
+    }
+
+    .skill-header {
+        margin-bottom: 5px;
+    }
+
+    .skill-name {
+        font-size: 13px;
+    }
+
+    .skill-type {
+        font-size: 11px;
+    }
+
+    .skill-value {
+        font-size: 12px;
+    }
+
+    .progress-track {
+        height: 6px;
+    }
 }

@@ -2,15 +2,21 @@
     box-sizing: border-box;
 }
 
+/* contenitore principale di tutte le card */
 .avatar-list {
     display: flex;
-    gap: 25px;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 10px 15px;
+    width: 100%;
+    justify-content: center;
 }
 
+/* struttura card di ogni singolo developer */
 .avatar-card {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
     justify-content: center;
     align-items: center;
     background-color: #1b2038;
@@ -19,6 +25,8 @@
     position: relative;
     cursor: pointer;
     transition: transform 0.25s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+    flex-shrink: 0;
+    width: 110px;
 }
 
 .avatar-card:hover {
@@ -26,57 +34,98 @@
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
 }
 
-.img {
-    width: 100%;
-    padding: 10px;
+.avatar-card:active {
+    transform: scale(0.95);
 }
 
-img {
+/* struttura immagine card */
+.img {
+    width: 100%;
+    padding: 8px;
+}
+
+.img img {
+    width: 100%;
+    height: auto;
     border-radius: 10px;
 }
 
+/* fullname del developer */
 .fn {
     color: white;
     font-weight: bold;
-    font-size: 12px;
+    font-size: 11px;
+    text-align: center;
+    padding: 0 5px 8px;
+    margin: 0;
 }
 
-/* Bordo azzurro quando è selezionato Dev A */
+/* margine se stiamo selezionando il developer A */
 .avatar-card.selected-a {
-    border-color: rgb(0, 225, 255);
+    border: 2px solid rgb(0, 225, 255);
 }
 
-/* Bordo rosa quando è selezionato Dev B */
+/* margine se stiamo selezionando il developer b */
 .avatar-card.selected-b {
-    border-color: rgb(247, 67, 97);
+    border: 2px solid rgb(247, 67, 97);
 }
 
-/* Base per il pallino (badge) in alto a destra */
+/* bollino in alto a dx che indica se il developer selezionato è dev A o dev B */
 .badge {
     position: absolute;
-    top: 8px;
-    right: 8px;
-    width: 22px;
-    height: 22px;
+    top: 6px;
+    right: 6px;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: bold;
-    z-index: 10;
 }
 
-/* Colore pallino A (Azzurro) */
+/* caratteristiche del bollino di devA */
 .badge-a {
     background-color: rgb(0, 225, 255);
     color: #0b0d17;
 }
 
-/* Colore pallino B (Rosa) */
+/* caratteristiche del bollino di devB */
 .badge-b {
     background-color: rgb(247, 67, 97);
-    color: #ffffff;
+    color: white;
+}
+
+@media (min-width: 769px) {
+    .avatar-list {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 5px 0;
+    }
+
+    .avatar-card {
+        width: 130px;
+        min-width: 130px;
+        flex-shrink: 1;
+    }
+
+    .img {
+        padding: 10px;
+    }
+
+    .fn {
+        font-size: 12px;
+    }
+
+    .badge {
+        top: 8px;
+        right: 8px;
+        width: 22px;
+        height: 22px;
+        font-size: 11px;
+    }
 }
 
 /*https://github.com/Francesca781/App.git*/

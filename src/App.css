@@ -10,45 +10,51 @@ body {
 }
 
 body {
-  /* Colore di base scuro di fallback */
   background-color: #0b0d17;
-  /* Gradiente che ricrea i riflessi negli angoli */
   background-image:
     radial-gradient(circle at 0% 0%, rgba(0, 216, 255, 0.15) 0%, transparent 40%),
     radial-gradient(circle at 100% 0%, rgba(255, 59, 107, 0.15) 0%, transparent 40%);
-  background-repeat: no-repeat;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 20px;
+  gap: 10px;
+  padding: 10px;
 }
 
+/* Intestazione: titolo e sottotitolo */
 .header {
   text-align: center;
   padding: 10px;
 }
 
+/* parola DEV in blu */
 .blue {
   color: rgb(0, 225, 255);
+  font-size: 22px;
 }
 
+/* parola WARS in rosa */
 .pink {
   color: rgb(247, 67, 97);
 }
 
 .subtitle {
   color: rgb(187, 187, 187);
+  font-size: 13px;
 }
 
+/* contenitore dei bottoni */
 .btns {
   display: flex;
-  justify-content: center;
-  gap: 20px;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
   width: 100%;
-  padding: 20px;
+  padding: 10px 20px;
 }
 
+/* caratteristiche di base comuni a entrambi i bottoni */
 .btn {
   text-align: center;
   padding: 10px;
@@ -57,11 +63,14 @@ body {
   font-weight: bold;
   background-color: transparent;
   border: 1px solid rgba(228, 228, 228, 0.26);
+  width: 100%;
+  max-width: 280px;
   position: relative;
   cursor: pointer;
   transition: transform 0.25s ease, border-color 0.2s ease, box-shadow 0.25s ease;
 }
 
+/* caratteristiche solo di DEV A */
 .A:hover,
 .A.active {
   border: 1px solid rgb(0, 225, 255);
@@ -71,6 +80,7 @@ body {
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
 }
 
+/* caratteristiche solo di DEV B */
 .B:hover,
 .B.active {
   border: 1px solid rgb(247, 67, 97);
@@ -80,34 +90,86 @@ body {
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
 }
 
-.overview,
+/* contenitore delle singole card di ogni developers, con immagine e nome  */
+.overview {
+  background-color: #0b0d17;
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(0, 216, 255, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 100% 0%, rgba(255, 59, 107, 0.15) 0%, transparent 40%);
+  padding: 15px;
+  border: 1px solid rgba(228, 228, 228, 0.26);
+  width: 100%;
+  min-width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* contenitore della funzione che crea le card dei due developers selezionati  */
+.developerRing {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 20px;
+  width: 100%;
+}
+
+/* contenitore delle statistiche calcolate dui due developers selezionate */
 .summary {
   background-color: #0b0d17;
   background-image:
     radial-gradient(circle at 0% 0%, rgba(0, 216, 255, 0.15) 0%, transparent 40%),
     radial-gradient(circle at 100% 0%, rgba(255, 59, 107, 0.15) 0%, transparent 40%);
-  padding: 20px;
+  padding: 15px;
   border: 1px solid rgba(228, 228, 228, 0.26);
   width: 100%;
   display: flex;
-  flex-direction: row;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
   border-radius: 10px;
-}
-
-.summary {
-  margin-bottom: 30px;
-}
-
-.developerRing {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 25px;
-  padding: 20px;
+  margin-top: 20px;
 }
 
 .summary-title {
   color: #f59e0b;
+  font-size: 16px;
+  text-align: center;
+}
+
+@media (min-width: 769px) {
+  body {
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .blue {
+    font-size: 28px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  .btns {
+    flex-direction: row;
+    justify-content: center;
+    gap: 20px;
+    max-width: none;
+  }
+
+  .btn {
+    width: auto;
+    min-width: 160px;
+  }
+
+  .developerRing {
+    flex-direction: row;
+    gap: 25px;
+  }
+
+  .summary-title {
+    font-size: 18px;
+  }
 }
